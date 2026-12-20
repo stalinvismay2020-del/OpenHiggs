@@ -37,6 +37,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -286,8 +288,3 @@ private object FreeFieldApi {
     }
 }
 
-private fun ByteArray.toRequestBody(type: okhttp3.MediaType?): okhttp3.RequestBody =
-    okhttp3.RequestBody.create(type, this)
-
-private fun String.toMediaTypeOrNull(): okhttp3.MediaType? =
-    okhttp3.MediaType.parse(this)
